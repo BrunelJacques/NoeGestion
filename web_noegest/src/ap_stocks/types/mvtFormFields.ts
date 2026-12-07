@@ -2,10 +2,13 @@
 import type { Article } from "./article";
 import type { Mouvement } from "./mouvement";
 
+
+export type MvtFieldType = "number"|"date"|"text"|"article"|"fournisseur"|"service";
+
 export type MvtFormField = {
   label: string;
-  type: string; // 'text', 'number', 'date', 'select', etc.
-  calcul?: string; // nom de la fonction calcul 
+  type: MvtFieldType;
+  calcul?: string; // nom de la fonction calcul
   fieldName?: keyof Mouvement; // le champ de mouvement BD ciblé
   subFieldName?: keyof Article; // champ accédé par clé externe
   width?: number; // pour ajuster la largeur de la colonne
@@ -15,6 +18,6 @@ export type MvtFormField = {
   required?: boolean;
   disabled?: boolean;
   default?: number | string | Date; // valeur par défaut si non liée à un champ de mouvement
+  compute?: (mvt: Mouvement) => number | string | null; // Calcul déclenché par saisie
+  deps?: (keyof Mouvement)[]; // Optionnel : champs qui déclenchent le recalcul
 }
-
-//"couttot","coutun","pxun","nomcourt","pxstock","qtestock"

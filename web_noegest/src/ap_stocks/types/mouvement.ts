@@ -10,6 +10,7 @@ export type Mouvement = {
     origine: string;
     article_id: number;
     nb_colis?: number;
+    par_colis?: number;
     qte_mouvement: number;
     prix_unit: number;
     service: number;

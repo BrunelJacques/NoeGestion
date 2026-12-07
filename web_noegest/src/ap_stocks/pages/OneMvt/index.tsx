@@ -20,8 +20,12 @@ const movementCache = new Map<string, Mouvement>();
 
 function mvtToPatch(mvt:Mouvement): Mouvement {
   // Transpose le mouvement reçu de l'api en mvtPatch de travail
-  const {  ...leReste} = mvt;
+  const {nb_colis, par_colis, ...leReste} = mvt;
+
   return {
+    nb_colis: nb_colis??1,
+    // par_colis n'étant pas stocké il est recalculé
+    par_colis: leReste.qte_mouvement / (nb_colis??1),
     ...leReste,
     article_id: leReste.article?.id??0,
   };

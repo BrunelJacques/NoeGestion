@@ -8,18 +8,14 @@ interface BaseProps {
   width?: number; // largeur spécifique pour ce champ
 }
 
-// Props spécifiques selon le type de la valeur
-type NumberProps = BaseProps & {
-  value: number;
-  nbDecimals?: number;
-};
 
 type OtherProps = BaseProps & {
-  value: string | Date;
-  nbDecimals?: never; // Interdit l'usage de cette prop si non nombre
+  value?: string | Date | number ;
+  nbDecimals?: number;
+
 };
 
-type FieldProps = NumberProps | OtherProps;
+type FieldProps = BaseProps & OtherProps;
  
 
 export const SpanCell: React.FC<FieldProps> = ({
@@ -37,7 +33,7 @@ export const SpanCell: React.FC<FieldProps> = ({
     if (typeof value === 'number') {
       return value.toFixed(nbDecimals ?? 2); // 2 décimales par défaut si omit
     }
-    return value;
+    return value??"";
   };
 
   return (
