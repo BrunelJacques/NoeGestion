@@ -12,6 +12,21 @@ import { useNavigate } from "react-router-dom";
 import { getCellValue } from "../../../utils/getCellValue";
 import {useNavState} from "../../../hooks/navState.tsx";
 
+function ResultToMvts(result:Mouvement[]):Mouvement[]{
+
+  return result.map (mvt => {
+    const {nb_colis, par_colis, ...leReste} = mvt;
+    return {
+      nb_colis: nb_colis??1,
+      par_colis: leReste.qte_mouvement / (nb_colis??1),
+    ...leReste,
+    }
+  })
+}
+
+
+
+
 function Mouvements() {
 
   const { setError } = useError();
@@ -45,7 +60,9 @@ function Mouvements() {
         }
         const mvts: MvtsRetour = await response.json();
 
-        if (isMounted) setMouvements(mvts.results);
+        if (isMounted) {
+          setMouvements(ResultToMvts(mvts.results))
+        }
       } catch (error) {
         console.error("Erreur lors du fetch :", error);
         if (isMounted) {
