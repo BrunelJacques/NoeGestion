@@ -54,7 +54,7 @@ export const lstMvtFields: Record<PageOrigine, MvtFormField[]> = {
     { label: "Nb Colis", type: "number", fieldName: "nb_colis",
       width: 55, justify: 'right', nbDecimals: 0 },
 
-    { label: "Par Colis", type: "number", calcul: "qteMouvement", fieldName: "par_colis",
+    { label: "Par Colis", type: "number", fieldName: "par_colis",
       width: 55, justify: 'right', nbDecimals: 0, required:true, default:1  },
 
     { label: "Qte Fact", type: "number", fieldName: "qte_mouvement",
@@ -92,16 +92,16 @@ export const lstMvtFields: Record<PageOrigine, MvtFormField[]> = {
     { label: "Rations", type: "number", fieldName: "rations", width: 55,
       justify: 'right', nbDecimals: 0 },
 
-    { label: "CoûtUn", type: "number", calcul: "null", width: 55,
+    { label: "CoûtUn", type: "number", width: 55,
       justify: 'right', nbDecimals: 2 },
 
-    { label: "CoûtTot", type: "number", calcul: "null", width: 55,
+    { label: "CoûtTot", type: "number", width: 55,
       justify: 'right', nbDecimals: 2 },
 
-    { label: "QteStock", type: "number", calcul: "null", width: 55,
+    { label: "QteStock", type: "number", width: 55,
       justify: 'right', nbDecimals: 0 },
 
-    { label: "PxStock", type: "number", calcul: "null", width: 55,
+    { label: "PxStock", type: "number", width: 55,
       justify: 'right', nbDecimals: 2 },
 
   ],

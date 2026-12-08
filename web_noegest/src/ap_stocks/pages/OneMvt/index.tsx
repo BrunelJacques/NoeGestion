@@ -13,7 +13,9 @@ import { useParams } from "react-router-dom";
 import { OneMvtForm } from "../../components/OneMvtForm.tsx";
 import { OneMvtBoutons} from "../../components/OneMvtBoutons.tsx";
 import {getFlagsMouvement} from "../../utils/calculs.tsx";
-import {dateToISO} from "../../../utils/dates.tsx";
+import {dateToISO, stringToDate} from "../../../utils/dates.tsx";
+import type { MvtFiltres } from "../../types/mvtFiltres.ts";
+import { GetPageOrigine } from "../../constants/origines.ts";
 
 // Crée une Mise en cache pour cette page
 const movementCache = new Map<string, Mouvement>();
@@ -24,9 +26,10 @@ function mvtToPatch(mvt:Mouvement): Mouvement {
 
   return {
     nb_colis: nb_colis??1,
-    // par_colis n'étant pas stocké il est recalculé
+    // par_colis n'étant pas stocké, il est recalculé
     par_colis: leReste.qte_mouvement / (nb_colis??1),
     ...leReste,
+    // ajout de l'article.id pour l'avoir sous la main en direct
     article_id: leReste.article?.id??0,
   };
 }
@@ -34,11 +37,32 @@ function mvtToPatch(mvt:Mouvement): Mouvement {
 export default function OneMvt() {
   // Lanceur de forms d'affichage mvtPatch et sa gestion
   const { setError } = useError();
-  const { filtres } = useFiltres();
+  const { filtres, setFiltres } = useFiltres();
   const flags: [keyof Mouvement, Mouvement[keyof Mouvement]][] = getFlagsMouvement();
   const { mouvement, setMouvement} = useMouvement(); //original
   const { mvtPatch, setMvtPatch } = useMvtPatch(); // envoi modif
   const { setArticle, clearArticle } = useArticle();
+
+  /* Contrôle la cohérence du contexte filtres avec le mouvement reçu,
+    puis modifie filtre en conséquence.
+  Vérifie le jour et l'origine qui ont pu reprendre des valeurs défaut
+    lors d'un appel direct à un mouvement existant sans passer par les filtres.
+  */
+  if (
+    filtres.jour?.getTime() !== stringToDate(mouvement.jour)?.getTime()
+    || (filtres.origine !== mouvement.origine)
+  ) {
+    const newFiltres = ():MvtFiltres => {
+      const {jour, pageOrigine, origine, article, ...reste} = filtres;
+      return {
+        jour: stringToDate(mouvement.jour)??jour,
+        pageOrigine: GetPageOrigine(mouvement.origine),
+        origine: mouvement.origine,
+        ...reste
+      }
+    }
+    setFiltres(newFiltres())
+  }
 
   //const [formKey] = useState(0); // pour identifier chaque field dans form
   const { id: queryId } = useParams<{ id?: string }>();

@@ -30,7 +30,7 @@ export const getCellValue = <TRow extends object>(
     const fonctionAExecuter = dicCalculs?.[field.calcul];
 
     if (!fonctionAExecuter) {
-      console.error(`La fonction ${field.calcul} n'existe pas dans ${dicCalculs}.`);
+      console.error(`La fonction ${field.calcul} n'existe pas dans dicCalculs.`);
       return "";
     }
 
