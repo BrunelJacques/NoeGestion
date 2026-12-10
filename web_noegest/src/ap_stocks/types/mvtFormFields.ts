@@ -1,6 +1,7 @@
 //src/ap_stocks/types/mvtFormFields.tsx
 import type { Article } from "./article";
 import type { Mouvement } from "./mouvement";
+import type { Item } from "../../types/item.ts";
 
 
 export type MvtFieldType = "number"|"date"|"text"|"article"|"fournisseur"|"service";
@@ -10,7 +11,7 @@ export type MvtFormField = {
   type: MvtFieldType;
   calcul?: string; // nom de la fonction calcul
   fieldName?: keyof Mouvement; // le champ de mouvement BD ciblé
-  subFieldName?: keyof Article; // champ accédé par clé externe
+  subFieldName?: keyof Article | keyof Item; // champ accédé par clé externe
   width?: number; // pour ajuster la largeur de la colonne
   justify?: 'left' | 'center' | 'right'; // alignement du contenu
   nbDecimals?: number; // pour les champs numériques, nombre de décimales à afficher

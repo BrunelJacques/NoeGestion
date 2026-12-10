@@ -8,7 +8,7 @@ import { Xautocomplete } from "../../ui/Xautocomplete";
 
 interface Props {
   id: number | null | undefined;
-  updateField: (id: number|string|null) => void;
+  updateField: (item: Item | null) => void;
   required?: boolean ;
 }
 
@@ -27,12 +27,12 @@ export default function FieldFournisseur({ id, updateField, ...props }: Props) {
     ];
   };
 
-  const handleChange = (item: Item | string | number) => {
-    const id =
+  const handleChange = (item: Item) => {
+/*    const id =
       typeof item === "object" && item !== null && "nom" in item
         ? (item.id)
-        : null;
-    updateField(id);
+        : null;*/
+    updateField(item);
   }
 
   return (

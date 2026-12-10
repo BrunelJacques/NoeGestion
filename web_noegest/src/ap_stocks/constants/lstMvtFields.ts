@@ -48,7 +48,13 @@ export const lstMvtFields: Record<PageOrigine, MvtFormField[]> = {
     { label: "Nom Court", type: "text", fieldName: "article", subFieldName: "nom_court",
       width:145, justify: 'right', disabled:true},
 
-    { label: "Fournisseur", type: "fournisseur", fieldName: "fournisseur",
+    { label: "PxUn", type: "number", fieldName: "prix_unit",
+      width: 55, justify: 'right', nbDecimals: 3, required:true },
+
+    { label: "Qte Fact", type: "number", fieldName: "qte_mouvement",
+      width: 55, justify: 'right', nbDecimals: 2, disabled:true},
+
+    { label: "Fournisseur", type: "fournisseur", fieldName: "fournisseur", subFieldName: "nom",
       width:105, justify: 'left', required:true },
 
     { label: "Nb Colis", type: "number", fieldName: "nb_colis",
@@ -56,12 +62,6 @@ export const lstMvtFields: Record<PageOrigine, MvtFormField[]> = {
 
     { label: "Par Colis", type: "number", fieldName: "par_colis",
       width: 55, justify: 'right', nbDecimals: 0, required:true, default:1  },
-
-    { label: "Qte Fact", type: "number", fieldName: "qte_mouvement",
-      width: 55, justify: 'right', nbDecimals: 2, disabled:true},
-
-    { label: "PxUn", type: "number", fieldName: "prix_unit",
-      width: 55, justify: 'right', nbDecimals: 3, required:true },
 
     { label: "Rations", type: "number", fieldName: "rations",
       width: 55, justify: 'right', nbDecimals: 0, noLstDisplay:true},

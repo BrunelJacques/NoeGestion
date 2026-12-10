@@ -2,12 +2,12 @@
 
 
 // générique d'appels items
-export type Item = {
-  id: number|string;
+export type Item  = {
+  id: number | string;
   nom: string;
 }
 
-export const ITEM0: Item = { id: "", nom: "" };
+export const ITEM0: Item = { id: 0, nom: "" };
 
 export type ItemStr = {
   id: string;

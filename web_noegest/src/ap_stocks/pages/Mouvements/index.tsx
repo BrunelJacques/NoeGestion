@@ -11,6 +11,8 @@ import { lstMvtFields } from "../../constants/lstMvtFields";
 import { useNavigate } from "react-router-dom";
 import { getCellValue } from "../../../utils/getCellValue";
 import {useNavState} from "../../../hooks/navState.tsx";
+import type { MvtFormField } from "../../types/mvtFormFields.ts";
+import type { PageOrigine } from "../../constants/origines.ts";
 
 function ResultToMvts(result:Mouvement[]):Mouvement[]{
 
@@ -43,8 +45,11 @@ function Mouvements() {
   if (filtres?.origine) queryParams.append("origine", filtres.origine);
 
   const url = `${apiUrl.STMOUVEMENT_URL}?${queryParams.toString()}`;
-  const formFields = lstMvtFields[filtres?.pageOrigine || "sorties"];
-  const fields = formFields.filter((field) => !field.noLstDisplay);
+
+  const pageOrigine: PageOrigine = filtres?.pageOrigine || "sorties";
+  const formFields: MvtFormField[] = lstMvtFields[pageOrigine];
+  const fields: MvtFormField[] = formFields.filter(
+    (field: MvtFormField) => !field.noLstDisplay);
 
   const gridColumns = fields
     .map((f) => `minmax(${f.width ?? 50}px, 1fr)`)

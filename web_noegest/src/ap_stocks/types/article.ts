@@ -1,3 +1,4 @@
+import type { Item }  from "../../types/item.ts";
 
 export type Article = {
   id: number;
@@ -9,7 +10,7 @@ export type Article = {
   colis_par?: number;
   unite_colis?: string;
   rations?: number;
-  fournisseur?: number;
+  fournisseur?: Item;
   tx_tva?: number;
   dernier_achat?: string;
 }

@@ -1,6 +1,7 @@
 // types/mouvement.ts
 
 import { ART0, type Article } from './article';
+import type { Item }  from "../../types/item.ts";
 
 // Champs communs aux mouvements
 export type Mouvement = {
@@ -8,17 +9,18 @@ export type Mouvement = {
     jour: string;
     sens: number;
     origine: string;
+    article?: Article;
     article_id: number;
+    analytique?: number;
+    fournisseur?: Item;
+    fournisseur_id?: number;
     nb_colis?: number;
     par_colis?: number;
     qte_mouvement: number;
     prix_unit: number;
     service: number;
     rations?: number;
-    analytique?: number;
-    fournisseur?: number;
     ordi: string;
-    article?: Article;
     saisie: string;
     transfert?: Date;
 };

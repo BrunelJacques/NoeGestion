@@ -98,6 +98,7 @@ class StFournisseurSerializer(ModelSerializer):
         return value
 
 class StArticleSerializer(BaseModelSerializer):
+    fournisseur = StFournisseurSerializer(read_only=True)
 
     class Meta:
         model = StArticle
@@ -149,13 +150,22 @@ class StMouvementSerializer(BaseModelSerializer):
         source='article',
         write_only=True
     )
+    
+    fournisseur = StFournisseurSerializer(read_only=True)
+
+    # En écriture (POST/PATCH), Django accepte l'ID de l'fournisseur
+    fournisseur_id = serializers.PrimaryKeyRelatedField(
+        queryset=StFournisseur.objects.all(),
+        source='fournisseur',
+        write_only=True
+    )
 
     class Meta:
         model = StMouvement
         fields = [
             "id", "jour", "sens", "origine", "article", "article_id",
             "nb_colis", "qte_mouvement", "prix_unit", "service", "rations",
-            "analytique", "fournisseur", "ordi", "saisie", "transfert"
+            "analytique", "fournisseur", "fournisseur_id", "ordi", "saisie", "transfert"
         ]
 
     def update(self, instance, validated_data):

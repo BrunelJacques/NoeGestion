@@ -153,7 +153,7 @@ export default function Filtres() {
 
             <div className={s.entree}>
               <FieldFournisseur     // fournisseur
-                id={draft.fournisseur}
+                id={draft.fournisseur?.id}
                 updateField={(val) => updateField('fournisseur', val)}
               />
             </div>
