@@ -1,6 +1,7 @@
 from django.db import transaction
+import  rest_framework.serializers as serializers
 from rest_framework.serializers import ModelSerializer
-import rest_framework.serializers as serializers
+
 
 from noegestion.models import *
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
@@ -44,7 +45,7 @@ class MyTokenObtainPairSerializer(TokenObtainPairSerializer):
         return data
 
 # permet de ne pas transposer en string les DecimalFields 'coerce_to_string' = False
-class BaseModelSerializer(serializers.ModelSerializer):
+class BaseModelSerializer(ModelSerializer):
 
     def build_standard_field(self, field_name, model_field):
         field_class, field_kwargs = super().build_standard_field(field_name, model_field)
@@ -144,29 +145,39 @@ class StMouvementSerializer(BaseModelSerializer):
     # En lecture, Django renvoie l'objet article complet grâce à read_only=True
     article = StArticleSerializer(read_only=True)
 
-    # En écriture (POST/PATCH), Django accepte l'ID de l'article
-    article_id = serializers.PrimaryKeyRelatedField(
-        queryset=StArticle.objects.all(),
-        source='article',
-        write_only=True
+class StMouvementSerializer(ModelSerializer):
+    # Pas besoin de doubler les champs ! On définit les relations directement.
+    # Par défaut, PrimaryKeyRelatedField attend l'ID en écriture.
+    article = serializers.PrimaryKeyRelatedField(
+        queryset=StArticle.objects.all()
     )
-    
-    fournisseur = StFournisseurSerializer(read_only=True)
-
-    # En écriture (POST/PATCH), Django accepte l'ID de l'fournisseur
-    fournisseur_id = serializers.PrimaryKeyRelatedField(
+    fournisseur = serializers.PrimaryKeyRelatedField(
         queryset=StFournisseur.objects.all(),
-        source='fournisseur',
-        write_only=True
+        required=False,
+        allow_null=True
     )
 
     class Meta:
         model = StMouvement
         fields = [
-            "id", "jour", "sens", "origine", "article", "article_id",
+            "id", "jour", "sens", "origine", "article",
             "nb_colis", "qte_mouvement", "prix_unit", "service", "rations",
-            "analytique", "fournisseur", "fournisseur_id", "ordi", "saisie", "transfert"
+            "analytique", "fournisseur", "ordi", "saisie", "transfert"
         ]
+
+    def to_representation(self, instance):
+        """
+        Cette méthode s'exécute lors de la lecture (GET).
+        On remplace les ID par les objets sérialisés complets.
+        """
+        representation = super().to_representation(instance)
+        # On serialize l'article complet
+        if instance.article:
+            representation['article'] = StArticleSerializer(instance.article).data
+        # On serialize le fournisseur complet s'il existe
+        if instance.fournisseur:
+            representation['fournisseur'] = StFournisseurSerializer(instance.fournisseur).data
+        return representation
 
     def update(self, instance, validated_data):
         # On utilise une transaction pour s'assurer que tout passe ou tout échoue
@@ -186,8 +197,7 @@ class StMouvementSerializer(BaseModelSerializer):
 
             # Cas 1 : L'article n'a pas changé, on ajuste la différence
             if old_article == new_article:
-                new_article.qte_stock = ( new_article.qte_stock or 0
-                                        ) - old_qte + new_qte
+                new_article.qte_stock = (new_article.qte_stock or 0) - old_qte + new_qte
                 new_article.save()
 
             # Cas 2 : L'article a changé (scénario plus rare mais critique)
@@ -202,21 +212,18 @@ class StMouvementSerializer(BaseModelSerializer):
         return instance
 
     def validate(self, data):
-        ok = True
-        if 'origine' in data and data['origine'] == 'achat':
-            if (not 'fournisseur' in data) or  not data['fournisseur']:
-                ok = False
-        elif not 'origine' in data:
-            if self.instance.origine == 'achat':
-                if (not 'fournisseur' in data) or  not data['fournisseur']:
-                    ok = False
+        # Récupération de l'origine (en tenant compte des données partielles en PATCH)
+        origine = data.get('origine', self.instance.origine if self.instance else None)
 
-        if not ok:
-            mess = "Les achats nécessitent un nom de fournisseur"
-            raise serializers.ValidationError(mess)
+        # Récupération du fournisseur (qui est directement un objet StFournisseur ou None grâce au PrimaryKeyRelatedField)
+        fournisseur = data.get('fournisseur', self.instance.fournisseur if self.instance else None)
+
+        if origine == 'achat' and not fournisseur:
+            raise serializers.ValidationError({
+                "fournisseur": "Les achats nécessitent un nom de fournisseur."
+            })
 
         return data
-
 # Listes d'articles----------------------------
 class StFournisseur_articleSerializer(ModelSerializer):
 
