@@ -124,6 +124,7 @@ export function OneMvtForm({fields,updateField,...props}:Props) {
         />
       );
     }
+
     // Champ imbriqué ou champ désactivé
     if (fld.subFieldName || fld.disabled) {
       const inputType =
@@ -190,7 +191,7 @@ export function OneMvtForm({fields,updateField,...props}:Props) {
     <div className={s.wrapForm}>
       <Form id={props.idForm} key={formKey} onSubmit={props.onSubmit}>
         <div className={s.formStyle}>
-          {champs.map((fld) => (
+          { champs.map((fld) => (
             <div key={`fld-${mvtPatch.id}-${fld.stdLabel}`}>
               {renderChamp(fld)}
             </div>

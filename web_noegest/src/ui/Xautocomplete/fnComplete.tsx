@@ -7,6 +7,7 @@ const nbMaxItems = 15;
 
 // Valide la saisie d'un item.nom complet, existe  respecte la contrainte "required"
 export function checkIsValid( value: string, items: Item[], required: boolean): boolean {
+
   if (!items) {
     return false
   }
@@ -15,7 +16,11 @@ export function checkIsValid( value: string, items: Item[], required: boolean): 
   }
   try {
     const test0 = (!value && !required && items && items.length !== 0);
-    const test1 = items.some(item => item.nom.toLowerCase() === value.toLowerCase());
+    const test1 = items.some(item =>
+      (item.nom.toLowerCase() === value.toLowerCase())
+      && ( !required
+        || item.id !=0)
+    );
     const test2 = items.some(item => String(item.id).toLowerCase() === String(value).toLowerCase());
     const test3 = value === "" && !required;
     return test0 || test1 || test2 || test3;

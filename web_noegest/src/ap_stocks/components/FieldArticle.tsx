@@ -40,7 +40,6 @@ const calculeArticle = (newArt:Article, mvtPatch: Mouvement, filtres: MvtFiltres
 
   return {
     ...leReste,
-    article_id: newArt.id,
     article: (newArt.id != 0) ? updatedArt : undefined,
     prix_unit: newArt.prix_moyen ?? mvtPatch.prix_unit,
     rations: newArt.rations ? mvtPatch.qte_mouvement * newArt.rations : 1,

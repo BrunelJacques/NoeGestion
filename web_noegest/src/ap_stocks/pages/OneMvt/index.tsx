@@ -30,7 +30,6 @@ function mvtToPatch(mvt:Mouvement): Mouvement {
     par_colis: leReste.qte_mouvement / (nb_colis??1),
     ...leReste,
     // ajout de l'article.id pour l'avoir sous la main en direct
-    article_id: leReste.article?.id??0,
   };
 }
 
@@ -49,9 +48,13 @@ export default function OneMvt() {
     lors d'un appel direct à un mouvement existant sans passer par les filtres.
   */
   useEffect(() => {
+    console.log("useEffect mouvement :", mouvement);
     if (
-      filtres.jour?.getTime() !== stringToDate(mouvement.jour)?.getTime()
-      || (filtres.origine !== mouvement.origine)
+      mouvement.id != 0
+      && (
+        filtres.jour?.getTime() !== stringToDate(mouvement.jour)?.getTime()
+        || (filtres.origine !== mouvement.origine)
+      )
     ) {
       const newFiltres = (): MvtFiltres => {
         const {jour, pageOrigine, origine, article, ...reste} = filtres;
@@ -64,7 +67,7 @@ export default function OneMvt() {
       }
       setFiltres(newFiltres())
     }
-  }, []);
+  }, [mouvement]);
 
   //const [formKey] = useState(0); // pour identifier chaque field dans form
   const { id: queryId } = useParams<{ id?: string }>();
@@ -78,8 +81,6 @@ export default function OneMvt() {
   const urlPatch = `${url}-patch`
 
   const fields = lstMvtFields[filtres?.pageOrigine || "sorties"];
-
-
 
   // Traitement final mise en cache
   useEffect(() => {
@@ -214,9 +215,12 @@ export default function OneMvt() {
   function filtresInPatch(patch: Mouvement): Mouvement {
     const { fournisseur, ...leReste } = patch
 
+    // Ecrasement de l'ancien fournisseur du mouvement par le retour du filtre
     const fourn = filtres?.pageOrigine === "entrees"
-      ? filtres?.fournisseur || mouvement?.fournisseur // priorité au filtre si existe
-      : undefined; // si non entrée, pas de fournisseur
+      ? ((filtres?.fournisseur && filtres.fournisseur.id != 0)?
+        filtres.fournisseur // priorité au filtre si existe
+        : mouvement.fournisseur)
+      : mouvement.fournisseur;
 
     return {
       ...leReste,
@@ -237,10 +241,7 @@ export default function OneMvt() {
     e.preventDefault();
     console.log(" HandleSubmit launch", mvtPatch.ordi);
     try {
-      let updatedPatch = {
-        ...mvtPatch,
-        fournisseur_id: mvtPatch.fournisseur?.id,
-      };
+      let updatedPatch = { ...mvtPatch };
       flags.forEach((modif) => {
         const [key, value] = modif;
         // Met à jour l'objet local pour la requête API sans attente
@@ -256,13 +257,18 @@ export default function OneMvt() {
 
       const method = isCreationMode ? "POST" : "PATCH";
 
-      console.log(" Envoi de la requête patch:", updatedPatch.jour,updatedPatch.ordi);
+      console.log(" Envoi de la requête patch:", updatedPatch);
+      const payload = {
+        ...mouvement,
+        article: mouvement.article?.id ?? mouvement.article,
+        fournisseur: mouvement.fournisseur?.id ?? mouvement.fournisseur ?? null,
+      };
       const response = await fetch(submitUrl, {
         method: method,
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(updatedPatch),
+        body: JSON.stringify(payload),
       });
 
       if (!response.ok) {

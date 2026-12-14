@@ -1,4 +1,4 @@
-//src/types/itemp.ts
+//src/types/item.ts
 
 
 // générique d'appels items
@@ -7,7 +7,7 @@ export type Item  = {
   nom: string;
 }
 
-export const ITEM0: Item = { id: 999, nom: "" };
+export const ITEM0: Item = { id: 0, nom: "" };
 
 export type ItemStr = {
   id: string;

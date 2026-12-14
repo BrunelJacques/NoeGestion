@@ -46,13 +46,13 @@ export function AfficheFiltres() {
 
   // Construction de la liste des filtres à afficher
   const filtresAffichables = Object.entries(filtres).filter(([cle, valeur]) => {
-
     if (valeur === null || valeur === undefined || !valeur) return false;
+    if ((typeof valeur === "object") && ("id" in valeur ) && (String(valeur.id) === "0")) {
+        return false;}
     if (exclusions.includes(cle)) return false;
-    
     // Exclure 'jour' si 'periode' est présent et valide
-    return !(cle === "jour" && filtres.periode);
-
+    if (cle == "jour" || filtres.periode) return false;
+    return true;
   });
 
   return (

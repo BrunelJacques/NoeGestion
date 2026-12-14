@@ -74,8 +74,9 @@ export function Xautocomplete({ fetchItems, onSelect,  altClassName = "", error 
   const validation = useFormValidation();
 
   const isValid = checkIsValid(value, listItems, required);
+
   // On n'affiche pas l'invalidité si le champ n'a pas été touché
-  const displayError = !isValid && isTouched;
+  const displayError = !isValid && (isTouched || required)  ;
 
 
   // Effect 1 : Value alignée si initialValue est changée par le parent
@@ -98,7 +99,7 @@ export function Xautocomplete({ fetchItems, onSelect,  altClassName = "", error 
       setIsTouched(true);
       return isValid;
     });
-  }, [validation, props.name, isValid ]);
+  }, [validation, props.name, isValid, checkIsValid ]);
 
 
   // Effet 4: debounce pour la recherche d'items par API principal

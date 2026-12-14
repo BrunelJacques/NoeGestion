@@ -19,6 +19,4 @@ export type MvtFormField = {
   required?: boolean;
   disabled?: boolean;
   default?: number | string | Date; // valeur par défaut si non liée à un champ de mouvement
-  compute?: (mvt: Mouvement) => number | string | null; // Calcul déclenché par saisie
-  deps?: (keyof Mouvement)[]; // Optionnel : champs qui déclenchent le recalcul
 }

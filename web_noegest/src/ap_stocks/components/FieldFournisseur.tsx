@@ -27,19 +27,17 @@ export default function FieldFournisseur({ id, updateField, ...props }: Props) {
   };
 
   const handleChange = (item: Item) => {
-/*    const id =
-      typeof item === "object" && item !== null && "nom" in item
-        ? (item.id)
-        : null;*/
     updateField(item);
   }
+
+  const id_value = (id && id != 0)? id : ""
 
   return (
     <>
       <Xautocomplete
         label="Fournisseur"
         name="fournisseur"
-        value={id ?? 0}
+        value={ id_value}
         fetchItems={fetchFournisseurs}
         onSelect={handleChange}
         required={props.required}
