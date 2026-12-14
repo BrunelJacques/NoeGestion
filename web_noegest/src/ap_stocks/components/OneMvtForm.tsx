@@ -95,7 +95,7 @@ export function OneMvtForm({fields,updateField,...props}:Props) {
     if (fld.type === "fournisseur") {
       return (
         <FieldFournisseur
-          id={mvtPatch.fournisseur_id}
+          id={Number(mvtPatch.fournisseur?.id?? 0)}
           updateField={(fourn) =>
             updateField("fournisseur", fourn ? fourn : null)
           }

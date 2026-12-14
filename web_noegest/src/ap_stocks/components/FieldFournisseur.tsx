@@ -20,11 +20,10 @@ export default function FieldFournisseur({ id, updateField, ...props }: Props) {
     const query = search ?? ""; // search si null ou undefined, sinon ""
     const response = await fetch(`${url}?nom=${query}`);
     const fournisseurs: Fournisseurs = await response.json();
-    console.log("fournisseurs:", fournisseurs);
-    return [
-      ITEM0,
-      ...fournisseurs.results,
-    ];
+    if (!fournisseurs.results) {
+      return [ITEM0,]
+    }
+    return [...fournisseurs.results,];
   };
 
   const handleChange = (item: Item) => {
@@ -40,7 +39,7 @@ export default function FieldFournisseur({ id, updateField, ...props }: Props) {
       <Xautocomplete
         label="Fournisseur"
         name="fournisseur"
-        value={id ?? ""}
+        value={id ?? 0}
         fetchItems={fetchFournisseurs}
         onSelect={handleChange}
         required={props.required}

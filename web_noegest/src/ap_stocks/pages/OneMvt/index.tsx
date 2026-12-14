@@ -23,7 +23,7 @@ const movementCache = new Map<string, Mouvement>();
 function mvtToPatch(mvt:Mouvement): Mouvement {
   // Transpose le mouvement reçu de l'api en mvtPatch de travail
   const {nb_colis, par_colis, ...leReste} = mvt;
-
+  // Enrichissement en vue de l'affichage et du retour pour validation
   return {
     nb_colis: nb_colis??1,
     // par_colis n'étant pas stocké, il est recalculé
@@ -48,21 +48,23 @@ export default function OneMvt() {
   Vérifie le jour et l'origine qui ont pu reprendre des valeurs défaut
     lors d'un appel direct à un mouvement existant sans passer par les filtres.
   */
-  if (
-    filtres.jour?.getTime() !== stringToDate(mouvement.jour)?.getTime()
-    || (filtres.origine !== mouvement.origine)
-  ) {
-    const newFiltres = ():MvtFiltres => {
-      const {jour, pageOrigine, origine, article, ...reste} = filtres;
-      return {
-        jour: stringToDate(mouvement.jour)??jour,
-        pageOrigine: GetPageOrigine(mouvement.origine),
-        origine: mouvement.origine,
-        ...reste
+  useEffect(() => {
+    if (
+      filtres.jour?.getTime() !== stringToDate(mouvement.jour)?.getTime()
+      || (filtres.origine !== mouvement.origine)
+    ) {
+      const newFiltres = (): MvtFiltres => {
+        const {jour, pageOrigine, origine, article, ...reste} = filtres;
+        return {
+          jour: stringToDate(mouvement.jour) ?? jour,
+          pageOrigine: GetPageOrigine(mouvement.origine),
+          origine: mouvement.origine,
+          ...reste
+        }
       }
+      setFiltres(newFiltres())
     }
-    setFiltres(newFiltres())
-  }
+  }, []);
 
   //const [formKey] = useState(0); // pour identifier chaque field dans form
   const { id: queryId } = useParams<{ id?: string }>();
@@ -76,6 +78,8 @@ export default function OneMvt() {
   const urlPatch = `${url}-patch`
 
   const fields = lstMvtFields[filtres?.pageOrigine || "sorties"];
+
+
 
   // Traitement final mise en cache
   useEffect(() => {
@@ -233,14 +237,16 @@ export default function OneMvt() {
     e.preventDefault();
     console.log(" HandleSubmit launch", mvtPatch.ordi);
     try {
-      let updatedPatch = { ...mvtPatch }; //[keyof Mouvement, Mouvement[keyof Mouvement]][]
+      let updatedPatch = {
+        ...mvtPatch,
+        fournisseur_id: mvtPatch.fournisseur?.id,
+      };
       flags.forEach((modif) => {
         const [key, value] = modif;
         // Met à jour l'objet local pour la requête API sans attente
         updatedPatch[key] = value as never;
         updateField(key, value); // Notifie les autres composants via le useCallback
       });
-      console.log("updateField done, updated data:", updatedPatch);
 
       const movementId = mvtPatch.id;
 

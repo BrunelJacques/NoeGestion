@@ -7,7 +7,7 @@ export type Item  = {
   nom: string;
 }
 
-export const ITEM0: Item = { id: 0, nom: "" };
+export const ITEM0: Item = { id: 999, nom: "" };
 
 export type ItemStr = {
   id: string;

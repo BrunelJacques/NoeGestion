@@ -126,8 +126,8 @@ export function Xautocomplete({ fetchItems, onSelect,  altClassName = "", error 
   // Tri de la liste d'items
   function sortQueryFirst(a: Item, b: Item) {
     const currentQuery = value.toLowerCase();
-    const aMatches = a.nom.toLowerCase() === currentQuery;
-    const bMatches = b.nom.toLowerCase() === currentQuery;
+    const aMatches = a.nom?.toLowerCase() === currentQuery;
+    const bMatches = b.nom?.toLowerCase() === currentQuery;
 
     if (aMatches && !bMatches) return -1; // 'a' passe devant
     if (!aMatches && bMatches) return 1;  // 'b' passe devant
