@@ -24,6 +24,7 @@ export const lstMvtFields: Record<PageOrigine, MvtFormField[]> = {
 
     { label: "PxUn", type: "number", fieldName: "prix_unit",
       width: 55, justify: 'right', nbDecimals: 3, required:true },
+
     { label: "Rat ions", type: "number", fieldName: "rations",
       width: 55, justify: 'right', nbDecimals: 0, required:true },
 

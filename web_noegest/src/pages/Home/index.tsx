@@ -12,11 +12,11 @@ export default function Home () {
   return (
     <div>
       <h3 className="nowrap">Noegestion de Matthania</h3>
-      <h5 >Bienvenue  {user?.username} entre dans le service</h5>
+      <h5 >Bienvenue  {user?.username}, entrez dans le service.</h5>
       <Card>
         <div className="cardNoBorder">
           <h5 className="nowrap">Cliquez sur une application active</h5>
-          <p>les applications sont activées selon les droits de chaque utilisateur"</p>
+          <p>les applications sont activées selon les droits de chaque utilisateur</p>
         </div>
         <XlinkAppli
           to="/stocks/filtres"

@@ -1,4 +1,4 @@
-//src/ap_stocks/components/StMenu.tsx
+//src/ap_stocks/components/StMenu/index.tsx
 
 import { useUrl } from "../../../hooks/useUrl";
 import XbuttonBack from "../../../ui/Xbutton/XbuttonBack";

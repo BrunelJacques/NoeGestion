@@ -37,6 +37,7 @@ export default function Login() {
             label="Mail identifiant"
             autoComplete="username"
             placeholder="Adresse mail ou ID"
+            showReset={false}
           />
 
           <XinputPassword

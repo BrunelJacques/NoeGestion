@@ -8,7 +8,7 @@ import type { Mouvement } from "../types/mouvement.ts";
 import { Xinput } from "../../ui/Xinput";
 import { SpanCell } from "../../ui/SpanCell";
 import { getCellValue } from "../../utils/getCellValue.tsx";
-import FieldArticle, { changementArticle } from "./FieldArticle.tsx";
+import FieldArticle  from "./FieldArticle.tsx";
 import FieldFournisseur from "./FieldFournisseur.tsx";
 import FieldService from "./FieldService.tsx";
 import { standardize, fmtLabel } from "../../utils/string.ts";
@@ -81,12 +81,7 @@ export function OneMvtForm({fields,updateField,...props}:Props) {
       return (
         <FieldArticle
           nomArt={mvtPatch.article?.nom}
-          updateField={async (artItem) => {
-            if (typeof artItem?.id === "number") {
-              const patch = await changementArticle(artItem);
-              setMvtPatch(patch);
-            }
-          }}
+          onArticleChange={(patch) => setMvtPatch(patch)}
           required={fld.required}
         />
       );

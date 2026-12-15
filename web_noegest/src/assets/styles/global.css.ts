@@ -142,7 +142,11 @@ globalStyle('.card', {
 globalStyle('.cardNoBorder', {
   display: 'flex',
   flexDirection: 'column',
-  margin: "10px 7px 0 7px",
+  width: '100%',
+  flexShrink: 0,
+  boxSizing: 'border-box',
+  margin: '10px 7px 0 7px',
+  padding: '12px',
   background: vars.color.card, // Utilise la couleur de surface du thème
   color: vars.color.text,             // Utilise le texte du thème
 })

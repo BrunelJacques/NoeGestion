@@ -257,11 +257,10 @@ export default function OneMvt() {
 
       const method = isCreationMode ? "POST" : "PATCH";
 
-      console.log(" Envoi de la requête patch:", updatedPatch);
       const payload = {
-        ...mouvement,
-        article: mouvement.article?.id ?? mouvement.article,
-        fournisseur: mouvement.fournisseur?.id ?? mouvement.fournisseur ?? null,
+        ...updatedPatch,
+        article: updatedPatch.article?.id ?? updatedPatch.article,
+        fournisseur: updatedPatch.fournisseur?.id ?? updatedPatch.fournisseur ?? null,
       };
       const response = await fetch(submitUrl, {
         method: method,
@@ -270,7 +269,7 @@ export default function OneMvt() {
         },
         body: JSON.stringify(payload),
       });
-
+      console.log(" Envoi de payload:", payload);
       if (!response.ok) {
         setError(`Échec api mouvement: ${isCreationMode ? "création" : "modification"} non enregistrée.`);
         return;

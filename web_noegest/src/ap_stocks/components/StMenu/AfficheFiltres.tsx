@@ -51,8 +51,7 @@ export function AfficheFiltres() {
         return false;}
     if (exclusions.includes(cle)) return false;
     // Exclure 'jour' si 'periode' est présent et valide
-    if (cle == "jour" || filtres.periode) return false;
-    return true;
+    return !(cle == "jour" && filtres.periode);
   });
 
   return (

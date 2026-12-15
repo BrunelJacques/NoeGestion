@@ -5,7 +5,7 @@ export type MvtFiltres = {
   pageOrigine: "entrees" | "sorties" | "article" ;
   article?: Item | null;
   jour: Date;
-  periode?: { debut: Date; fin: Date } | null; //se substitue à jour pour élagrir la recherche
+  periode?: { debut: Date; fin: Date } | null; // à développer pour 'article': se substitue à jour pour élagrir la recherche
   origine : string; //  peut être à blanc
   service: number;
   camp?: string|null; // uniquement géré lors d'origine camp in ou out

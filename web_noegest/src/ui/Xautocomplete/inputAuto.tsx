@@ -17,6 +17,7 @@ interface UseAutocompleteProps {
   setValue: React.Dispatch<React.SetStateAction<string>>
 }
 
+// inputAuto ne doit jamais être appelé dans un callback ou une condition, car il contient des use
 export function inputAuto({
   listItems, setListItems, openList, setOpenList,
   newFocus, setNewFocus, fetchItems, onSelect, value, setValue
@@ -44,7 +45,7 @@ export function inputAuto({
 
     } catch (error) {
     }
-  }, [fetchItems, setListItems, setOpenList]);
+  }, [fetchItems, setListItems]);
 
   /* 2. Création du Debounce (sans dépendance externe) */
   const debounceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);

@@ -186,10 +186,8 @@ class StMouvementSerializer(ModelSerializer):
             old_qte = instance.qte_mouvement
             old_sens = instance.sens
             old_article = instance.article
-
             # Mettre à jour le mouvement avec les nouvelles valeurs
             instance = super().update(instance, validated_data)
-
             # Récupérer les nouvelles valeurs (ou garder les anciennes si non modifiées)
             new_qte = validated_data.get('qte_mouvement', old_qte)
             new_sens = validated_data.get('sens', old_sens)
@@ -224,6 +222,7 @@ class StMouvementSerializer(ModelSerializer):
             })
 
         return data
+
 # Listes d'articles----------------------------
 class StFournisseur_articleSerializer(ModelSerializer):
 
