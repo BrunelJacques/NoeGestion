@@ -20,12 +20,12 @@ const toDisplayValue = (value: unknown): string | number => {
   return "";
 };
 
-
-export const getCellValue = <TRow extends object>(
+export function getCellValue <TRow extends object>(
   rowData: TRow,
   field: GridField<TRow>,
-  dicCalculs: TypeFnCalculs<TRow>
-): string | number => {
+  dicCalculs: TypeFnCalculs<TRow>,
+  toDisplay = toDisplayValue,
+): string | number {
   if (field.calcul) {
     const fonctionAExecuter = dicCalculs?.[field.calcul];
 
@@ -54,9 +54,9 @@ export const getCellValue = <TRow extends object>(
     }
 
     const nestedValue = (value as Record<string, unknown>)[field.subFieldName];
-    return toDisplayValue(nestedValue);
+    return toDisplay(nestedValue);
   }
 
-  return toDisplayValue(value);
-};
+  return toDisplay(value);
+}
 

@@ -12,7 +12,6 @@ interface BaseProps {
 type OtherProps = BaseProps & {
   value?: string | Date | number ;
   nbDecimals?: number;
-
 };
 
 type FieldProps = BaseProps & OtherProps;

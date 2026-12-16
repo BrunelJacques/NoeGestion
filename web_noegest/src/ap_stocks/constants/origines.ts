@@ -35,7 +35,7 @@ export const  Origines: Record<PageOrigine, Origine[]>  = {
 }
 
 // Retourne la PageOrigine correspondant à l'origine.Id reçue
-export function GetPageOrigine(origineId: string): PageOrigine {
+export function getPageOrigine(origineId: string): PageOrigine {
   for (const [page, origines] of Object.entries(Origines) as [PageOrigine, Origine[]][]) {
     if (origines.some((origine) => origine.id === origineId)) {
       return page;

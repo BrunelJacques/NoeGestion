@@ -6,7 +6,6 @@ import { useMvtPatch } from "../hooks/contextMouvement/useMouvement.tsx";
 import type { MvtFormField } from "../types/mvtFormFields.ts";
 import type { Mouvement } from "../types/mouvement.ts";
 import { Xinput } from "../../ui/Xinput";
-import { SpanCell } from "../../ui/SpanCell";
 import { getCellValue } from "../../utils/getCellValue.tsx";
 import FieldArticle  from "./FieldArticle.tsx";
 import FieldFournisseur from "./FieldFournisseur.tsx";
@@ -14,21 +13,32 @@ import FieldService from "./FieldService.tsx";
 import { standardize, fmtLabel } from "../../utils/string.ts";
 import { calculsMvt } from "../utils/calculs.tsx";
 import { trueNumber } from "../../utils/number.tsx";
+import { SpanCell } from "../../ui/SpanCell";
+import { ITEM0 } from "../../types/item.ts";
 
 // Affichage du formulaire pour la gestion d'un enregistrement mouvement
 
 interface Props {
   fields: MvtFormField[];
   updateField: <K extends keyof Mouvement>(
-    field: K,
-    value?: Mouvement[K] | null
+    field: K ,
+    value?: Mouvement[K]
   ) => void;
   onSubmit: (e: SyntheticEvent<HTMLFormElement>) => Promise<void>;
   idForm: string;
 }
 
-function InputType(fldType:string | undefined):string{
-  return fldType === "number" ? "number" : fldType === "date" ? "date" : "text";
+function inputType(fldType:string | undefined):string{
+  return fldType === "number" ? "number" : fldType === "Date" ? "Date" : "text";
+}
+
+function displayVal(value : any, fldType: string){
+  const type = inputType(fldType);
+  return (
+    type === "number"
+        ? Number(value)
+        : String(value)
+  )
 }
 
 export function OneMvtForm({fields,updateField,...props}:Props) {
@@ -58,7 +68,7 @@ export function OneMvtForm({fields,updateField,...props}:Props) {
 
   const handleQteChange = (rawVal: string) => {
     setSaisieQte(rawVal);
-    const qte = trueNumber(rawVal);
+    const qte = trueNumber(rawVal,4);
     if (qte !== 0) {
       updateField("qte_mouvement", qte * sens);
     }
@@ -69,7 +79,6 @@ export function OneMvtForm({fields,updateField,...props}:Props) {
     return fields.map((fld) => {
       const stdLabel = standardize(fld.label);
       const rawCellVal = getCellValue(mvtPatch, fld, calculsMvt);
-
       return {
         ...fld,
         stdLabel,
@@ -94,9 +103,9 @@ export function OneMvtForm({fields,updateField,...props}:Props) {
     if (fld.type === "fournisseur") {
       return (
         <FieldFournisseur
-          id={Number(mvtPatch.fournisseur?.id?? 0)}
+          id={Number(mvtPatch.fournisseur?.id ?? 0)}
           updateField={(fourn) =>
-            updateField("fournisseur", fourn ? fourn : null)
+            updateField("fournisseur", fourn ? fourn : ITEM0)
           }
           required={fld.required}
         />
@@ -124,46 +133,34 @@ export function OneMvtForm({fields,updateField,...props}:Props) {
       );
     }
 
-    // Champ imbriqué ou champ désactivé
-    if (fld.subFieldName || fld.disabled) {
-      const displayVal = fld.subFieldName
-        // avec subFieldName
-        ? mvtPatch[`${fld.fieldName}.${fld.subFieldName}` as keyof Mouvement]
-          ?? fld.value
-        // sans subFieldName mais disabled
-        : fld.fieldName
-          ? mvtPatch[fld.fieldName] ?? fld.value
-          : fld.value;
+    const value = fld.subFieldName
+      // avec subFieldName
+      ? mvtPatch[`${fld.fieldName}.${fld.subFieldName}` as keyof Mouvement]
+      ?? fld.value
+      // sans subFieldName
+      : fld.fieldName
+        ? mvtPatch[fld.fieldName] ?? fld.value
+        : fld.value;
 
+    const showReset: boolean = fld.disabled ? false : !fld.subFieldName;
+
+    if (fld.label !== "Date") {
       return (
         <Xinput
-          type={InputType(fld.type)}
-          value={String(displayVal ?? "")}
+          type={inputType(fld.type)}
+          value={displayVal(value, fld.type)}
           label={fld.label}
+          showReset={showReset}
           disabled={fld.disabled}
-          required={fld.required}
-        />
-      );
-    }
-
-    // Champ standard modifiable
-    if (fld.fieldName) {
-      return (
-        <Xinput
-          type={InputType(fld.type)}
-          value={String(mvtPatch[fld.fieldName] ?? "")}
-          label={fld.label}
-          showReset={true}
           required={fld.required}
           onChange={(evt: React.ChangeEvent<HTMLInputElement>) => {
             const rawVal = evt.target.value;
             const nextValue =
               fld.type === "number"
-                ? rawVal === ""
-                  ? ""
-                  : Number(rawVal)
+                ? trueNumber(rawVal, fld.nbDecimals ?? 0)
                 : rawVal;
-            updateField(fld.fieldName!, nextValue as Mouvement[keyof Mouvement]);
+            // le suffixe '!' remplace Null | undefined par un string ""
+            updateField(fld.fieldName!, nextValue as Mouvement[keyof Mouvement] );
           }}
         />
       );
@@ -178,6 +175,7 @@ export function OneMvtForm({fields,updateField,...props}:Props) {
         width={fld.width}
       />
     );
+
   };
 
   return (

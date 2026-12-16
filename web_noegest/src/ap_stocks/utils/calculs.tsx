@@ -1,6 +1,6 @@
 //src/ap_stocks/pages/Mouvements/calculs.tsx
 
-import { round } from "../../utils/number.ts";
+import { round } from "../../utils/number.tsx";
 import type { Mouvement } from "../types/mouvement.ts";
 import getUser from "../../utils/getUser.tsx";
 

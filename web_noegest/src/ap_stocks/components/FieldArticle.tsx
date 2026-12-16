@@ -49,7 +49,7 @@ const calculeArticle = (
     prix_unit: newArt.prix_moyen ?? mvtPatch.prix_unit,
     rations: newArt.rations ? mvtPatch.qte_mouvement * newArt.rations : 1,
     fournisseur: newArt.fournisseur ?? mvtPatch.fournisseur,
-    saisie: new Date().toLocaleDateString("en-CA"),
+    saisie: new Date(),
     nb_colis:
       newArt.colis_par && newArt.colis_par > 0
         ? qteMvt / newArt.colis_par

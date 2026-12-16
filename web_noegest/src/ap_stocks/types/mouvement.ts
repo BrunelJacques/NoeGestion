@@ -19,8 +19,7 @@ export type Mouvement = {
     service: number;
     rations?: number;
     ordi: string;
-    saisie: string;
-    transfert?: Date;
+    saisie: Date;
 };
 
 // Initialisation mouvement créé
@@ -35,7 +34,7 @@ export const MVT0 : Mouvement = {
     service: 0,
     analytique: 0,
     ordi: "",
-    saisie:"",
+    saisie: new Date(),
 }
 
 // retour d'api mouvements

@@ -19,4 +19,5 @@ export type MvtFormField = {
   required?: boolean;
   disabled?: boolean;
   default?: number | string | Date; // valeur par défaut si non liée à un champ de mouvement
+  value?: number | string | Date; // valeur par défaut si non liée à un champ de mouvement
 }

@@ -15,7 +15,7 @@ import { OneMvtBoutons} from "../../components/OneMvtBoutons.tsx";
 import {getFlagsMouvement} from "../../utils/calculs.tsx";
 import {dateToISO, stringToDate} from "../../../utils/dates.tsx";
 import type { MvtFiltres } from "../../types/mvtFiltres.ts";
-import { GetPageOrigine } from "../../constants/origines.ts";
+import { getPageOrigine } from "../../constants/origines.ts";
 
 // Crée une Mise en cache pour cette page
 const movementCache = new Map<string, Mouvement>();
@@ -60,7 +60,7 @@ export default function OneMvt() {
         const {jour, pageOrigine, origine, article, ...reste} = filtres;
         return {
           jour: stringToDate(mouvement.jour) ?? jour,
-          pageOrigine: GetPageOrigine(mouvement.origine),
+          pageOrigine: getPageOrigine(mouvement.origine),
           origine: mouvement.origine,
           ...reste
         }
@@ -181,9 +181,9 @@ export default function OneMvt() {
 
   // Modif d'un champ dans le mouvement patch en préparation
   const updateField = useCallback(
-    <K extends keyof NonNullable<Mouvement>>(
+    <K extends keyof Mouvement>(
       field: K,
-      value?: NonNullable<Mouvement>[K] | null
+      value?: Mouvement[K] | undefined
     ) => {
       setMvtPatch((prev) => {
         const isQteMouvement = field === "qte_mouvement";
@@ -230,12 +230,6 @@ export default function OneMvt() {
       fournisseur: fourn
     }
   }
-
- /* function resetPatch() {
-    setMvtPatch(mouvement);
-    setFormKey((prevKey) => prevKey + 1);
-  }
-*/
 
   async function handleSubmit(e: React.SyntheticEvent<HTMLFormElement>) {
     e.preventDefault();
