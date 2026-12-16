@@ -13,7 +13,7 @@ import FieldFournisseur from "./FieldFournisseur.tsx";
 import FieldService from "./FieldService.tsx";
 import { standardize, fmtLabel } from "../../utils/string.ts";
 import { calculsMvt } from "../utils/calculs.tsx";
-import { trueNumber } from "../../utils/number.ts";
+import { trueNumber } from "../../utils/number.tsx";
 
 // Affichage du formulaire pour la gestion d'un enregistrement mouvement
 
@@ -25,6 +25,10 @@ interface Props {
   ) => void;
   onSubmit: (e: SyntheticEvent<HTMLFormElement>) => Promise<void>;
   idForm: string;
+}
+
+function InputType(fldType:string | undefined):string{
+  return fldType === "number" ? "number" : fldType === "date" ? "date" : "text";
 }
 
 export function OneMvtForm({fields,updateField,...props}:Props) {
@@ -122,8 +126,6 @@ export function OneMvtForm({fields,updateField,...props}:Props) {
 
     // Champ imbriqué ou champ désactivé
     if (fld.subFieldName || fld.disabled) {
-      const inputType =
-        fld.type === "number" ? "number" : fld.type === "date" ? "date" : "text";
       const displayVal = fld.subFieldName
         // avec subFieldName
         ? mvtPatch[`${fld.fieldName}.${fld.subFieldName}` as keyof Mouvement]
@@ -135,7 +137,7 @@ export function OneMvtForm({fields,updateField,...props}:Props) {
 
       return (
         <Xinput
-          type={inputType}
+          type={InputType(fld.type)}
           value={String(displayVal ?? "")}
           label={fld.label}
           disabled={fld.disabled}
@@ -146,14 +148,10 @@ export function OneMvtForm({fields,updateField,...props}:Props) {
 
     // Champ standard modifiable
     if (fld.fieldName) {
-      const currentVal = mvtPatch[fld.fieldName];
-      const inputType =
-        fld.type === "number" ? "number" : fld.type === "date" ? "date" : "text";
-
       return (
         <Xinput
-          type={inputType}
-          value={String(currentVal ?? "")}
+          type={InputType(fld.type)}
+          value={String(mvtPatch[fld.fieldName] ?? "")}
           label={fld.label}
           showReset={true}
           required={fld.required}
