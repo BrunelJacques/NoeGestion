@@ -139,7 +139,7 @@ export default function Filtres() {
               {isPageArticle && (
                 <FieldArticle
                   nomArt={draft.article?.nom}
-                  updateField={(val) => updateField('article', val)}
+                  onArticleChange={(mvtPatch) => updateField('article',mvtPatch.article)}
                 />
               )}
             </div>
