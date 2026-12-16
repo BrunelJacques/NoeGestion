@@ -59,4 +59,3 @@ export function getCellValue <TRow extends object>(
 
   return toDisplay(value);
 }
-
