@@ -89,6 +89,7 @@ export function OneMvtForm({fields,updateField,...props}:Props) {
   }, [fields, mvtPatch]);
 
   const renderChamp = (fld: (typeof champs)[number]) => {
+
     // Champs métier dédiés
     if (fld.type === "article") {
       return (

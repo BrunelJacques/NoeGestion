@@ -10,7 +10,7 @@ export const lstMvtFields: Record<PageOrigine, MvtFormField[]> = {
     { label: "Qte Stock", type: "number", fieldName: "article", subFieldName: "qte_stock",
       width: 45, justify: 'right', nbDecimals: 0, disabled:true },
 
-    { label: "Service", type: "number", fieldName: "service",
+    { label: "Service", type: "service", fieldName: "service",
       width:35, justify: 'right', noLstDisplay:true, required:true },
 
     { label: "Article", type: "article", fieldName: "article", subFieldName: "nom",
